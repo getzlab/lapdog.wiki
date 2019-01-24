@@ -12,7 +12,7 @@ If you're unable to execute any jobs, this is most often due to the Lapdog Engin
 * [UI] When viewing a workspace, a popup opens which reads "Lapdog is not initialized for this namespace. Please contact an administrator"
 * [Python] When creating a `WorkspaceManager` you receive the warning: "Gateway does not exist"
 * [Python] When using a `WorkspaceManager` you see a message: "Lapdog Engine Project ld-{engine id} for namespace {namespace} does not support api version frozen"
-* [CLI] When executing a job, the command crashes with the error "The project api for ld-{engine id} does not support submit version {version}. Please contact the namespace admin"
+* [CLI] When executing a job, the command crashes with the error "The existence endpoint could not be found. Project ld-{engine id} may not be initialized. Please contact the namespace admin"
 
 #### Solution for Uninitialized Engine
 
@@ -63,3 +63,19 @@ The solutions for this issue depend on where the permissions error is occurring.
     * Contact the owner of the bucket and ask them to add your **Pet Account** as a reader of the bucket
         * You have a different Pet Account for each Firecloud Namespace/Lapdog Engine
         * You can find your Pet account by running `lapdog.cloud.ld_acct_in_project(lapdog.gateway.get_account(), ld_project=lapdog.cloud.ld_project_for_namespace(NAMESPACE))`
+
+## I'm having API version issues
+
+If you're having trouble executing jobs, aborting jobs, registering with new namespaces, checking your registration, or fetching quota usage, you may be having API version errors.
+
+### Signs of API version issues
+* [Python, CLI] When using Lapdog, you get a `ValueError` which reads "The project api for ld-{engine id} does not support {endpoint} version {version}. Please contact the namespace admin".
+* [UI] When using the UI you get error popups or other unexpected behavior, and the lapdog console displays the error described above
+
+#### Solution for API version issues
+
+This problem occurs when your installation of Lapdog is using a different version of the API than the Engine for a namespace. To resolve this issue, contact an administrator of the namespace and ask them to take the following steps:
+* Update Lapdog to the latest version: `pip install --upgrade lapdog`
+* Run the following command to patch the namespace: `lapdog admin-apply-patch {namespace}`
+
+**NOTE:** Patches are always backwards compatible, unless otherwise specified. If a patch is not backwards compatible, you will receive a warning when running the command and it will wait for your confirmation before making any changes
