@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-This FAQ is intended for users of the UI, however, some questions may be marked as specifically belonging to the module or CLI.
+All signs and solutions will be marked with [UI], [Python], or [CLI] to indicate if the following information pertains to the User Interface, Python Module, or Command Line Tool, respectively.
 
 ## I can't execute any jobs
 
@@ -19,3 +19,47 @@ If you're unable to execute any jobs, this is most often due to the Lapdog Engin
 Lapdog requires a new Google Project to be created for each Firecloud Namespace. These projects are called "Engines". A Lapdog Engine manages job execution for all workspaces under that namespace. Only an administrator with access to the underlying Google Billing Account can perform the one-time initialization for a Lapdog Engine. Contact the administrator and ask them to run one of the following solutions:
 * [CLI] `lapdog initialize-project`
 * [Python] `lapdog.gateway.Gateway.initialize_lapdog_for_project(billing_account_id, firecloud_namespace)`
+
+### Signs that you are not registered to the Lapdog Engine for this namespace
+* [UI] When viewing a workspace, the `Execution Status` reads "Not Registered. Insufficient Permissions"
+* [Python] When creating a `WorkspaceManager` you receive the warning: "Gateway for namespace {namespace} not registered. Please run Gateway.register()"
+* [Python, CLI] When executing a job, the command fails with the error "Gateway failed to launch submission" and above the exception traceback, you see the message" (401) : User has not registered with this Lapdog Engine"
+
+#### Solutions for Unregistered Engine
+* [UI] Use the `Workspaces` tab on the left to switch to any workspace in the same namespace that you have WRITER level permissions for
+    * **WARNING:** While you register with the entire namespace, you can only run jobs in workspaces that you have WRITER access to
+* [Python] Create a `WorkspaceManager` for a workspace that you have WRITER level permissions for, within the same namespace.  Call `WorkspaceManager.gateway.register(WorkspaceManager.workspace, WorkspaceManager.bucket_id)`
+
+### Signs that you have insufficient permissions to run jobs
+* [UI] When viewing a workspace, the `Access Level` is "READER"
+* [Python, CLI] When executing a job, the command fails with the error "Gateway failed to launch submission" and above the exception traceback, you see the message" (401) : User lacks read/write permissions to the requested bucket"
+* [UI] When executing a job, you get an alert and the lapdog console displays the error described above
+
+#### Solutions for insufficient permissions
+
+You must have WRITER access to a workspace in order to run jobs through the Lapdog Engine. You'll need to contact the workspace owner(s) and request that they add your lapdog service account as a WRITER.
+
+**NOTE:** You can find your lapdog service account at the bottom of every page in the UI, or by calling `lapdog.gateway.proxy_group_for_user(lapdog.gateway.get_account())+"@firecloud.org"`
+
+## I can start jobs but all workflows are failing
+
+### Signs that your service account does not have permissions to the workspace
+* [UI] All your workflows fail and the cromwell log for each workflow has errors like "AccessDeniedException: 403 lapdog-{user id}@ld-{engine id}.iam.gserviceaccount.com does not have storage.objects.list to {bucket}."
+
+#### Solutions for insufficient service account permissions
+The solutions for this issue depend on where the permissions error is occurring. Pay attention to the bucket id in the error message (described above)
+* Situation 1) The service account cannot read from the workspace bucket.
+    * If the bucket starts with `fc-`, it's likely a firecloud workspace bucket
+    * If that bucket id matches the bucket id of the workspace (displayed on the workspace page), then the solution is simply to add your Lapdog Service Account as a WRITER to the current workspace
+        * Your lapdog service account is displayed at the bottom of every page in the UI
+    * If that bucket starts with `fc-` but does not match the bucket for the current workspace, you need to add your Lapdog Service Account as a READER for the workspace to which the bucket belongs.
+        * Unfortunately, there is no easy way to map bucket->workspace. Often times, the bucket belongs to the workspace that the current workspace was cloned from
+        * Contact the workspace owner for help identifying the workspace for a particular bucket
+    * In either case, if the bucket starts with `fc-` and your service account already has the required permissions on that workspace, you need to revoke access then re-add the account.
+        * Contact the owner of the workspace in question and ask them to set the Access Level for your service account to "No Access", save the changes, then add your service account back with the desired access level
+* Situation 2) The service account cannot read from a non-workspace bucket
+    * If the bucket does not start with `fc-`, it's likely not a firecloud workspace bucket
+    * Due to current limitations with Firecloud, your lapdog service account cannot be directly added to the bucket.
+    * Contact the owner of the bucket and ask them to add your **Pet Account** as a reader of the bucket
+        * You have a different Pet Account for each Firecloud Namespace/Lapdog Engine
+        * You can find your Pet account by running `lapdog.cloud.ld_acct_in_project(lapdog.gateway.get_account(), ld_project=lapdog.cloud.ld_project_for_namespace(NAMESPACE))`
