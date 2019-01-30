@@ -76,6 +76,6 @@ If you're having trouble executing jobs, aborting jobs, registering with new nam
 
 This problem occurs when your installation of Lapdog is using a different version of the API than the Engine for a namespace. To resolve this issue, contact an administrator of the namespace and ask them to take the following steps:
 * Update Lapdog to the latest version: `pip install --upgrade lapdog`
-* Run the following command to patch the namespace: `lapdog admin-apply-patch {namespace}`
+* Run the following command to patch the namespace: `lapdog apply-patch {namespace}`
 
 **NOTE:** Patches are always backwards compatible, unless otherwise specified. If a patch is not backwards compatible, you will receive a warning when running the command and it will wait for your confirmation before making any changes
