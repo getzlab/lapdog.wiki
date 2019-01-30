@@ -79,3 +79,27 @@ This problem occurs when your installation of Lapdog is using a different versio
 * Run the following command to patch the namespace: `lapdog apply-patch {namespace}`
 
 **NOTE:** Patches are always backwards compatible, unless otherwise specified. If a patch is not backwards compatible, you will receive a warning when running the command and it will wait for your confirmation before making any changes
+
+## Submission errors
+
+Your submission is set to "Error" status for either of two conditions:
+* The python wrapper for Cromwell crashes due to an unhandled exception
+* Lapdog claims a submission is "Running" but the Google operation has completed
+
+Errors are generally an issue on the side of Lapdog. If your submission status is "Error" please report it to the [Lapdog Issues Page](https://github.com/broadinstitute/lapdog/issues). However, there are a couple cases where a submission will Error out that are not bugs with Lapdog
+
+### Signs that your input data is too big
+
+Google Genomics places a hard 10MiB cap on the amount of data that can be sent through a Pipelines request. This means that the total string length of all your input parameters (File parameters are counted as the length of the path, not the size of the content) cannot exceed 10MiB for a single workflow. Lapdog checks this at two stages:
+
+* When you submit a job, Lapdog checks the size of input data for each workflow as it's written to the submission config file. If it's more than 10MiB, you'll get a `ValueError` which reads: "The size of input metadata cannot exceed 10 Mib for an individual workflow"
+* As Cromwell prepares to launch jobs, it checks the size of input data again. If it's more than 10MiB, you'll get the same error appearing in a submission's `stderr.log` file
+* Sometimes, your input data may be just under the 10MiB limit, but due to other metadata such as the size of the WDL, or the size of extra workflow options, the Pipelines request may still fail. If you see several `ConnectionReset` errors in the submission's `stderr.log` file and your input data was large, your Pipeline request was likely above 10MiB
+
+#### Solutions for large input data
+
+Unfortunately, there's not a simple solution. The 10MiB limit is set by Google to prevent users from abusing the service to transfer large amounts of data into an instance for free.
+
+The best solution is to store workflow inputs in a file and change your WDL to read the inputs from the File instead of using standard WDL inputs.  For instance, if your WDL takes an `Array` of `File`s, you may consider changing it to take a single `File` of file paths. Then your WDL can download the specified files as part of it's script.
+
+You can easily evaluate entity expressions to get their value (to store in a file) by running `lapdog.WorkspaceManager.operator.evaluate_expression(entity_type, entity_name, entity_expression)`. For example, `workspace.operator.evaluate_expression('sample_set', 'all_samples', 'this.samples.fastq_1')`
