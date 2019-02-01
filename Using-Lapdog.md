@@ -77,6 +77,19 @@ If you wish to import a published configuration of an existing method into your 
 
 ## Running Jobs
 
+### Prerequisite
+
+Before you can run any jobs through the Lapdog Engine, the Engine must be initialized for your namespace, and you must register with the Engine for your namespace. You must find an administrator with permissions to create new Google Cloud Projects to initialize the namespace.
+
+Information Required:
+1. The FireCloud Namespace to initialize
+2. The Billing Account ID to link to the Lapdog Engine. All Lapdog costs associated with the namespace will be billed through that account
+    * See [this example](https://storage.googleapis.com/cga-aarong-resources/public/http/Lapdog_billing.png) of where to find the billing account ID
+
+The administrator will need to run `lapdog initialize-project`. This command takes no arguments, but will prompt for the above information while running. It may take anywhere from 1 to 10 minutes to complete.
+
+Afterwards, individual users will need to register with the Lapdog Engine for that namespace. Registration happens automatically in the UI. From within python you will need to run `ws.gateway.register(ws.workspace, ws.bucket_id)`
+
 ### UI
 1. From the homepage of your desired workspace, click the `EXECUTE NEW JOB` button
 2. Select the desired method configuration from the top dropdown menu
