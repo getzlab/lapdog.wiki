@@ -4,6 +4,6 @@ Lapdog is intended to be a replacement module for the Firecloud Submission Servi
 
 For instructions on how to use Lapdog, see the [usage instructions](https://github.com/broadinstitute/lapdog/wiki/Using-Lapdog)
 
----
+## Lapdog Service Architecture
 
 ![Lapdog Service Diagram](https://storage.googleapis.com/cga-aarong-resources/public/http/Lapdog_service.jpg)
