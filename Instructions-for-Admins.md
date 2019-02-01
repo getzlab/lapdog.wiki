@@ -27,6 +27,18 @@ In either page, you should identify the billing account you want and copy the `B
 
 The process can take up to 10 minutes regardless of the method used. Lapdog handles a variety of errors during this process, so as long as Lapdog does not crash, it's safe to ignore any error messages. If you do encounter a fatal error which halts the process, please report it to the [Lapdog Isuses Page](https://github.com/broadinstitute/lapdog/issues). Once the problem is resolved, it's safe to re-run the initialization. Lapdog will skip over steps which have been completed successfully.
 
+You will have Owner access to the project, so consider any changes you make carefully. Lapdog has a built-in patching system which will allow you to automatically deploy updates to the project. Beyond patches and quotas, any changes you make to the project are not supported and may prevent the Lapdog Engine from functioning. Take extreme caution when making any changes to Functions, Cryptographic Keys, or IAM Policies.
+
+# Quotas
+
+Each Google Cloud Project has a set of quotas which limit the usage of the project. These quotas are set by Google to prevent projects from accidentally using more resources than intended (and paying for it) or from interfering with the resources available to other Google Cloud customers. You may find it useful to increase the following quotas:
+
+* Compute Engine CPUs: The maximum number of non-preemptible CPUs you can have running at one time in any given region. By default, Lapdog operates in `us-central1`
+* Compute Engine Preemptible CPUs: The maximum number of preemptible CPUs you can have running at one time in any given region. By default, Lapdog operates in `us-central1
+* Compute Engine In-use IP addresses: The maximum number of globally accessible IP addresses. Currently, Lapdog assigns one IP address to each running instance. This effectively makes this quota limit the number of active workflows. Lapdog is currently working towards running all instances inside a network which does not use IP addresses
+
+Google generally does not increase quotas until you have hit at least 75% usage in the last seven days. You can view and increase quotas through the [Quota monitoring page](https://console.cloud.google.com/iam-admin/quotas)
+
 # Patches
 
 As an administrator, you may need to run occasional updates to your Lapdog Engine
