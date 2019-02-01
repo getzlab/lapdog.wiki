@@ -79,7 +79,7 @@ If you wish to import a published configuration of an existing method into your 
 
 ### Prerequisite
 
-Before you can run any jobs through the Lapdog Engine, the Engine must be initialized for your namespace, and you must register with the Engine for your namespace. You must find an administrator with permissions to create new Google Cloud Projects to initialize the namespace.
+Before you can run any jobs through the Lapdog Engine, the Engine must be initialized for your namespace, and you must register with the Engine for your namespace. You must find an administrator with permissions to create new Google Cloud Projects to initialize the namespace. [Read more here](https://github.com/broadinstitute/lapdog/wiki/Instructions-for-Admins#initialization)
 
 Information Required:
 1. The FireCloud Namespace to initialize
