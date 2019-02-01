@@ -1,6 +1,35 @@
-As an administrator, you may need to run occasional updates to your Lapdog Engine
+# Initialization
+
+Each FireCloud namespace will need to be individually initialized to enable the Lapdog Engine for that namespace. The initialization is a one-time operation which will create a new Google Cloud Project to act as the Lapdog Engine for that namespace. The user which runs the initialization step will have Owner access to the project, and is responsible for applying patches (see below) or granting permissions to other users to apply patches.
+
+To initialize a namespace, you need to pieces of information:
+1. The FireCloud namespace
+2. The google billing account ID which will be billed for all Lapdog usage
+
+## Billing Account
+
+Billing accounts which you have access to will be listed on the [main billing page](https://console.cloud.google.com/billing). Alternatively, you can view the list of projects you have access to and the billing account they are linked to from the [billing projects page](https://console.cloud.google.com/billing/projects).
+
+In either page, you should identify the billing account you want and copy the `Billing account ID`. You can also click on the name of the account which will display a page like below.
+
+
+
+![Billing Account](https://storage.googleapis.com/cga-aarong-resources/public/http/Lapdog_billing.png)
+
+## Initializing the project
+
+### Using the CLI (easiest)
+1. Run `lapdog initialize-project`
+2. When prompted, enter the FireCloud namespace, Billing account ID, and your google account email
+
+### Using the Python Module
+1. Run `lapdog.Gateway.initialize_lapdog_for_project(billing_account_id, firecloud_namespace)`
+
+The process can take up to 10 minutes regardless of the method used. Lapdog handles a variety of errors during this process, so as long as Lapdog does not crash, it's safe to ignore any error messages. If you do encounter a fatal error which halts the process, please report it to the [Lapdog Isuses Page](https://github.com/broadinstitute/lapdog/issues). Once the problem is resolved, it's safe to re-run the initialization. Lapdog will skip over steps which have been completed successfully.
 
 # Patches
+
+As an administrator, you may need to run occasional updates to your Lapdog Engine
 
 Lapdog Engines have a set of Google Cloud Functions which provide the API for Lapdog Clients. Each cloud function serves one task, such as creating submissions or registering new users. However, as Lapdog is updated, the cloud functions may also need to be updated.
 
