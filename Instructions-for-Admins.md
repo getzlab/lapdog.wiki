@@ -53,6 +53,12 @@ When a new version of Lapdog is released which changes one of the cloud endpoint
 
 ## Patching Process
 
-To apply a new patch, simply update to the latest version of lapdog, then run `lapdog apply-patch {namespace}` where `{namespace}` is the Firecloud Namespace for the Engine that needs to be patched. If the patch is backwards incompatible (deletes insecure functions), you will be prompted for confirmation before any changes are made.
+To apply a new patch, simply update to the latest version of lapdog, then run `lapdog apply-patch {namespace}` where `{namespace}` is the Firecloud Namespace for the Engine that needs to be patched. If the patch is backwards incompatible (deletes insecure functions), you will be prompted for confirmation before any of the incompatible changes are made.
 
-In the event that an error occurs when patching, simply wait a few minutes and try the function again. Patches are entirely safe to redeploy. If the problem persists after re-trying, please open an issue
+In the event that an error occurs when patching, simply wait a few minutes and try the function again. Patches are entirely safe to redeploy. If the problem persists after re-trying, please open an issue.
+
+### Phases
+1. Check the Namespace Resolution, and repair, if necessary
+2. Update IAM Role definitions
+3. Deploy latest version of all functions
+4. Redact insecure versions of functions (requires user confirmation)
