@@ -64,6 +64,15 @@ The solutions for this issue depend on where the permissions error is occurring.
         * You have a different Pet Account for each Firecloud Namespace/Lapdog Engine
         * You can find your Pet account by running `lapdog.cloud.ld_acct_in_project(lapdog.gateway.get_account(), ld_project=lapdog.cloud.ld_project_for_namespace(NAMESPACE))`
 
+## Signs that your Workflows cannot access the Internet
+* [Python] `lapdog.get_adapter(GLOBAL_SUBMISSION_ID).data['runtime']` has "private_access" set to True
+* [UI/Python] The logs from your workflows indicate that they were unable to connect to a URL
+    * These errors may say things like "Unresolved Hostname" or "Request Timeout"
+
+### Solutions for restricted internet access
+* [UI] When executing a new job, open the `Advanced Options` and make sure the slider for "Internet Access" is set to "Unrestricted"
+* [Python] Make sure you're passing `private=False` as an argument to `lapdog.WorkspaceManager.execute`
+
 ## I'm having API version issues
 
 If you're having trouble executing jobs, aborting jobs, registering with new namespaces, checking your registration, or fetching quota usage, you may be having API version errors.
