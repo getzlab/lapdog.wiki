@@ -35,7 +35,7 @@ Each Google Cloud Project has a set of quotas which limit the usage of the proje
 
 * Compute Engine CPUs: The maximum number of non-preemptible CPUs you can have running at one time in any given region. By default, Lapdog operates in `us-central1`
 * Compute Engine Preemptible CPUs: The maximum number of preemptible CPUs you can have running at one time in any given region. By default, Lapdog operates in `us-central1
-* Compute Engine In-use IP addresses: The maximum number of globally accessible IP addresses. Currently, Lapdog assigns one IP address to each running instance. This effectively makes this quota limit the number of active workflows. Lapdog is currently working towards running all instances inside a network which does not use IP addresses
+* Compute Engine In-use IP addresses: As of update 0.14.0, the Lapdog **UI** does not assign IP addresses. To avoid this quota in python, pass `private=True` to `lapdog.WorkspaceManager.execute`. 
 
 Google generally does not increase quotas until you have hit at least 75% usage in the last seven days. You can view and increase quotas through the [Quota monitoring page](https://console.cloud.google.com/iam-admin/quotas)
 
