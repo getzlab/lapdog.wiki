@@ -39,6 +39,31 @@ Each Google Cloud Project has a set of quotas which limit the usage of the proje
 
 Google generally does not increase quotas until you have hit at least 75% usage in the last seven days. You can view and increase quotas through the [Quota monitoring page](https://console.cloud.google.com/iam-admin/quotas)
 
+# Compute Regions
+
+As an administrator, you are in control of which [GCP Regions](https://cloud.google.com/compute/docs/regions-zones/) are available for your users. By default, Lapdog only uses `us-central1`.
+
+## Reasons to enable additional regions
+* Having more regions enabled allows your users to spread the compute load for your namespace
+* Some GCP resources (such as certain CPU platforms or GPU models) are only available in select regions
+* Cheeper to run jobs in the same region as your data (for data hosted in regional buckets)
+
+## Changing available regions
+
+The only way to change the available regions is using the python module:
+1. Import lapdog
+2. Create a Gateway object for the namespace
+3. Assign a new list of compute regions to the gateway
+
+#### Example
+Setting the list of allowed regions to `us-central1` and `us-east4` for namespace `some-firecloud-namespace`
+
+```python
+import lapdog
+gateway = lapdog.Gateway('some-firecloud-namespace')
+gateway.compute_regions = ['us-central1', 'us-east4']
+```
+
 # Patches
 
 As an administrator, you may need to run occasional updates to your Lapdog Engine
