@@ -64,6 +64,11 @@ gateway = lapdog.Gateway('some-firecloud-namespace')
 gateway.compute_regions = ['us-central1', 'us-east4']
 ```
 
+### Checking list of available regions
+
+* [Python] Check the value of `lapdog.Gateway(namespace).compute_regions` or `lapdog.WorkspaceManager(namespace, workspace).gateway.compute_regions`
+* [UI] Check the regions listed in the advanced options when submitting a job for any workspace in this namespace
+
 # Patches
 
 As an administrator, you may need to run occasional updates to your Lapdog Engine
@@ -81,9 +86,3 @@ When a new version of Lapdog is released which changes one of the cloud endpoint
 To apply a new patch, simply update to the latest version of lapdog, then run `lapdog apply-patch {namespace}` where `{namespace}` is the Firecloud Namespace for the Engine that needs to be patched. If the patch is backwards incompatible (deletes insecure functions), you will be prompted for confirmation before any of the incompatible changes are made.
 
 In the event that an error occurs when patching, simply wait a few minutes and try the function again. Patches are entirely safe to redeploy. If the problem persists after re-trying, please open an issue.
-
-### Phases
-1. Check the Namespace Resolution, and repair, if necessary
-2. Update IAM Role definitions
-3. Deploy latest version of all functions
-4. Redact insecure versions of functions (requires user confirmation)
