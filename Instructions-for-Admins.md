@@ -29,6 +29,28 @@ The process can take up to 10 minutes regardless of the method used. Lapdog hand
 
 You will have Owner access to the project, so consider any changes you make carefully. Lapdog has a built-in patching system which will allow you to automatically deploy updates to the project. Beyond patches and quotas, any changes you make to the project are not supported and may prevent the Lapdog Engine from functioning. Take extreme caution when making any changes to Functions, Cryptographic Keys, or IAM Policies.
 
+# Adding other Administrators
+
+By default only the user who initialized the project with `lapdog initialize-project` will have administrator access. Administrators are responsible for occasional maintenance on Lapdog projects (see the rest of this document). To grant administrator access to other users, you must add them as an `Editor` of the lapdog project
+
+1. Navigate to the [Google Cloud Console IAM page](https://console.cloud.google.com/iam-admin/iam)
+2. Using the drop-down menu at the top, change to the Lapdog project for this namespace
+    * In the modal window that pops up to change projects, if you do not see the project you're looking for, you may have to switch to the `ALL` tab to find it
+    * The Lapdog project will start with `ld-` followed by the first few characters of the namespace
+3. Select `Add` at the top of the screen to add permissions to a new user
+
+|   |
+|---|
+|![add role](https://storage.googleapis.com/cga-aarong-resources/public/http/Lapdog_select_add.png)|
+
+4. Enter the user's email, and then select the `Editor` role
+
+|   |
+|---|
+|![select editor](https://storage.googleapis.com/cga-aarong-resources/public/http/Lapdog_editor.png)|
+
+5. Click `Save`
+
 # Quotas
 
 Each Google Cloud Project has a set of quotas which limit the usage of the project. These quotas are set by Google to prevent projects from accidentally using more resources than intended (and paying for it) or from interfering with the resources available to other Google Cloud customers. You may find it useful to increase the following quotas:
