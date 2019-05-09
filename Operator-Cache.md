@@ -1,6 +1,8 @@
 # Operator Cache
 
-Every Workspace Manager (`lapdog.WorkspaceManager`) maintains a cache layer between local resources and FireCloud. This cache, the "operator" is enabled for most calls to FireCloud, such as getting and updating entity metadata, methods, and configurations.
+**Note:** Since Lapdog version 0.16.0 (currently in development) the Operator Cache has been migrated into [Dalmatian](https://github.com/broadinstitute/dalmatian). The wiki page will stay here for now, but it will accurately represent the current state of the cache
+
+Every Workspace Manager (`dalmatian.WorkspaceManager`) maintains a cache layer between local resources and FireCloud. This cache, the "operator" is enabled for most calls to FireCloud, such as getting and updating entity metadata, methods, and configurations.
 
 ## Offline Mode
 
@@ -10,8 +12,6 @@ By default, the operator runs in "Online Mode", where all requested data is fetc
 * The FireCloud API takes too long to return any data:
     * 5 seconds if the requested data is already cached, but may be out of date
     * 30 seconds otherwise
-* The user manually switches to offline mode with `lapdog.WorkspaceManager.operator.go_offline`
+* The user manually switches to offline mode with `dalmatian.WorkspaceManager.go_offline()`
 
-While in offline mode, the operator will attempt to resynchronize once per minute. This will attempt to push changes out to FireCloud but will not actually switch the workspace back online.
-
-To switch back into online mode, you must call `lapdog.WorkspaceManager.sync()`
+To switch back into online mode, you must call `dalmatian.WorkspaceManager.sync()`. When switching back to online mode, the workspace will replay any local changes made to the workspace back to FireCloud
