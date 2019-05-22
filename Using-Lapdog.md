@@ -30,9 +30,7 @@ This page walks through how to use Lapdog, from creating a new workspace through
 
 ### Python
 1. Prepare a pandas DataFrame of your entity metadata. The Python module supports uploading all entity types, but each type must be stored in a separate DataFrame
-2. (Optional) If your input DataFrame contains valid local filepaths which you want to upload to the workspace, call `ws.prepare_{entity type}_df(input_dataframe)`
-    * For example, if uploading samples, use `ws.prepare_sample_df(input_dataframe)`
-3. Upload the data: `ws.upload_{entity type}s(input_dataframe)`
+2. Upload the data: `ws.upload_{entity type}s(input_dataframe)`
     * For example, if uploading samples, use `ws.upload_samples(input_dataframe)`
 
 ## Upload Workspace Attributes
