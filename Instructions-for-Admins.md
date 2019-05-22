@@ -31,7 +31,10 @@ You will have Owner access to the project, so consider any changes you make care
 
 # Adding other Administrators
 
-By default only the user who initialized the project with `lapdog initialize-project` will have administrator access. Administrators are responsible for occasional maintenance on Lapdog projects (see the rest of this document). To grant administrator access to other users, you must add them as an `Editor` of the lapdog project
+By default only the user who initialized the project with `lapdog initialize-project` will have administrator access. Administrators are responsible for occasional maintenance on Lapdog projects (see the rest of this document). To grant administrator access to other users, you must add them as an `Engine_Admin` of the lapdog project.
+
+**Note:** The custom `Engine_Admin` role was added with lapdog 0.16.4. If the role is not defined in your Engine
+simply run the `lapdog apply-patch` command to setup the role and apply any other updates
 
 1. Navigate to the [Google Cloud Console IAM page](https://console.cloud.google.com/iam-admin/iam)
 2. Using the drop-down menu at the top, change to the Lapdog project for this namespace
