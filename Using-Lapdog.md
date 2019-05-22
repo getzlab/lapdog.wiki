@@ -47,6 +47,10 @@ This page walks through how to use Lapdog, from creating a new workspace through
 
 ## Upload Methods
 
+### Import Existing Methods
+
+If you wish to import a published configuration of an existing method into your workspace, visit the [FireCloud Method Repository](https://portal.firecloud.org/#methods) and export your chosen configuration into your workspace.
+
 ### UI
 1. From the homepage of the desired workspace, click the `VIEW/EDIT METHOD CONFIGURATIONS` button
 2. Click `UPLOAD NEW METHOD CONFIGURATIONS`
@@ -61,17 +65,15 @@ This page walks through how to use Lapdog, from creating a new workspace through
 1. `lapdog method {namespace}/{workspace} {method config}`
     * (Optional) You can upload a new WDL by adding the argument `-w {method WDL}`
     * If your configuration has `methodRepoMethod.methodVersion` set to `"latest"`, Lapdog will automatically 
+set the version to the latest version of the method
     * The method repo namespace and name will be read from `methodRepoMethod` in the configuration
 
 ### Python
 1. `ws.update_configuration(config_json)`
     * (Optional) You can upload a new WDL by providing the filepath as the second argument to `ws.update_configuration`
-    * If your configuration has `methodRepoMethod.methodVersion` set to `"latest"`, Lapdog will automatically 
+    * If your configuration has `methodRepoMethod.methodVersion` set to `"latest"`, Lapdog will automatically
+set the version to the latest version of the method
     * The method repo namespace and name will be read from `methodRepoMethod` in the configuration
-
-### Import Existing Methods
-
-If you wish to import a published configuration of an existing method into your workspace, visit the [FireCloud Method Repository](https://portal.firecloud.org/#methods) and export your chosen configuration into your workspace.
 
 ## Running Jobs
 
