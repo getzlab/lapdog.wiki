@@ -1,6 +1,6 @@
 # Operator Cache
 
-**Note:** Since Lapdog version 0.16.0 (currently in development) the Operator Cache has been migrated into [Dalmatian](https://github.com/broadinstitute/dalmatian). The wiki page will stay here for now, but it will accurately represent the current state of the cache
+**Note:** Since Lapdog version 0.16.0 the Operator Cache has been migrated into [Dalmatian](https://github.com/broadinstitute/dalmatian). The wiki page will stay here for now, but it will accurately represent the current state of the cache
 
 Every Workspace Manager (`dalmatian.WorkspaceManager`) maintains a cache layer between local resources and FireCloud. This cache, the "operator" is enabled for most calls to FireCloud, such as getting and updating entity metadata, methods, and configurations.
 
