@@ -43,13 +43,16 @@ By default only the user who initialized the project with `lapdog initialize-pro
 |---|
 |![add role](https://storage.googleapis.com/cga-aarong-resources/public/http/Lapdog_select_add.png)|
 
-4. Enter the user's email, and then select the `Editor` role
+4. Enter the user's email, and then scroll down to the `Custom` group and select `Engine_Admin`
 
 |   |
 |---|
-|![select editor](https://storage.googleapis.com/cga-aarong-resources/public/http/Lapdog_editor.png)|
+|![select editor](https://storage.googleapis.com/cga-aarong-resources/public/http/Lapdog_editor_custom.png)|
 
 5. Click `Save`
+
+**Warning:** The custom `Engine_Admin` role is recommended, because it only grants the user the required
+permissions to patch the engine, without allowing them full access to the project
 
 # Quotas
 
