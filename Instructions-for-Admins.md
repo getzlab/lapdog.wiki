@@ -111,6 +111,9 @@ When a new version of Lapdog is released which changes one of the cloud endpoint
 
 ## Patching Process
 
+**Note:** In version 0.18.0, Lapdog introduced an automatic update system. Make sure to patch your namespaces
+to version 0.18.0 so they receive the latest updates
+
 To apply a new patch, simply update to the latest version of lapdog, then run `lapdog apply-patch {namespace}` where `{namespace}` is the Firecloud Namespace for the Engine that needs to be patched. If the patch is backwards incompatible (deletes insecure functions), you will be prompted for confirmation before any of the incompatible changes are made.
 
 In the event that an error occurs when patching, simply wait a few minutes and try the function again. Patches are entirely safe to redeploy. If the problem persists after re-trying, please open an issue.
@@ -119,3 +122,35 @@ Example:
 ```
 $ lapdog apply-patch broad-firecloud-gtex
 ```
+
+## Accessing logs
+
+In Lapdog version 0.18.6, API logs were introduced. Cloud functions and Cromwell instances push logs to Stackdriver which can be accessed by an administrator.  To access the logs, visit the [Stackdriver Log Viewer](https://console.cloud.google.com/logs/viewer). This page displays logs from many Google Cloud services.
+
+### API Function logs
+
+These logs are written by all functions forming the cloud API of Lapdog. Logs include any unhandled errors, IP and other information from each request, as well as when any actions are taken by the function. To view the API logs for your project, follow the instructions below:
+
+1. Make sure that your Lapdog engine project is selected in the project selection box in the top blue navigation bar, just left of the search box
+2. Click on the small triangle in the log filter box, slightly above the main log display
+3. Click "Convert to advanced filter"
+4. Clear all text in the search box
+5. Enter `logName = "projects/{project id}/logs/lapdog-api-logging%2Fcloud-functions"`, where `{project id}` is the is of the selected project
+6. Click "Submit Filter"
+
+Log entries with the message "Initialized logging with request" mark the start of a new API invocation, and will contain the request headers, payload, and requester IP used to make the API request.
+
+You can also find the API logs in the basic mode by selecting "Cloud Function" in the left dropdown, then select either a specific function or "All function_name". Then from the "All Logs" dropdown, select `lapdog-api-logging/cloud-functions`
+
+### Cromwell Logs
+
+These logs are written by the Cromwell VM for a given submission. They contain submission data, unhandled exceptions, as well as metadata regarding each batch of workflows as they are launched. To view the Cromwell logs for your project, follow the instructions below:
+
+1. Make sure that your Lapdog engine project is selected in the project selection box in the top blue navigation bar, just left of the search box
+2. Click on the small triangle in the log filter box, slightly above the main log display
+3. Click "Convert to advanced filter"
+4. Clear all text in the search box
+5. Enter `logName = "projects/{project id}/logs/lapdog-api-logging%2Fcromwell"`, where `{project id}` is the is of the selected project
+6. Click "Submit Filter"
+
+Log entries with the message "Cromwell Logging started" mark the start of a new submission, when Stackdriver logging first begins for the submission. The full Cromwell logs for each submission are saved in the workspace bucket, within the submission's folder.
