@@ -135,7 +135,7 @@ These logs are written by all functions forming the cloud API of Lapdog. Logs in
 2. Click on the small triangle in the log filter box, slightly above the main log display
 3. Click "Convert to advanced filter"
 4. Clear all text in the search box
-5. Enter `logName = "projects/{project id}/logs/lapdog-api-logging%2Fcloud-functions"`, where `{project id}` is the is of the selected project
+5. Enter `logName = "projects/{project id}/logs/lapdog-api-logging%2Fcloud-functions"`, where `{project id}` id the is of the selected project
 6. Click "Submit Filter"
 
 Log entries with the message "Initialized logging with request" mark the start of a new API invocation, and will contain the request headers, payload, and requester IP used to make the API request.
@@ -150,7 +150,14 @@ These logs are written by the Cromwell VM for a given submission. They contain s
 2. Click on the small triangle in the log filter box, slightly above the main log display
 3. Click "Convert to advanced filter"
 4. Clear all text in the search box
-5. Enter `logName = "projects/{project id}/logs/lapdog-api-logging%2Fcromwell"`, where `{project id}` is the is of the selected project
+5. Enter `logName = "projects/{project id}/logs/lapdog-api-logging%2Fcromwell"`, where `{project id}` is the id of the selected project
 6. Click "Submit Filter"
 
 Log entries with the message "Cromwell Logging started" mark the start of a new submission, when Stackdriver logging first begins for the submission. The full Cromwell logs for each submission are saved in the workspace bucket, within the submission's folder.
+
+### Combined logs
+
+You can view the combined Lapdog logs for a specific project by using the following filter:
+```
+logName : "projects/{project id}/logs/lapdog-api-logging"
+```
